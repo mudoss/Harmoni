@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      # Uses the Visual Studio C++ tools that are already on the runner.
+      - name: Build the native audio processor
+        shell: cmd
+        run: call "native\build_native.bat" nopause
+
+      - name: Run self-tests
+        shell: pwsh
+        run: dotnet run --project src\Harmoni.Tests\Harmoni.Tests.csproj -c Release
+
+      - name: Publish portable EXE (self-contained, single file)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          dotnet publish src\Harmoni.App\Harmoni.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist\app
+          Copy-Item dist\app\Harmoni.exe dist\Harmoni-Portable.exe
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+
+      - name: Build the installer
+        shell: pwsh
+        run: |
+          $iscc = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe"
+          ) | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe not found" }
+          & $iscc /Qp installer\Harmoni.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Harmoni-win-x64
+          path: |
+            dist/Harmoni-Portable.exe
+            dist/Harmoni-Setup.exe
+            bin/HarmoniApo.dll
+            bin/HarmoniApoSetup.exe

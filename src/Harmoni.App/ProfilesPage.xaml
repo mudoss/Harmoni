@@ -1,0 +1,123 @@
+<UserControl x:Class="Harmoni.App.ProfilesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:Harmoni.App">
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,8">
+            <TextBlock Text="{l:T profiles.title}" Style="{StaticResource H1}"/>
+            <TextBlock Text="{l:T profiles.hint}" Style="{StaticResource Dim}" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="270"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+            <!-- list -->
+            <Border Style="{StaticResource Card}" Margin="0,0,8,8" Padding="10">
+                <DockPanel>
+                    <WrapPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                        <Button Content="{l:T profiles.new}" Click="New_Click" Margin="0,0,6,6"/>
+                        <Button Content="{l:T profiles.duplicate}" Click="Duplicate_Click" Margin="0,0,6,6"/>
+                        <Button Content="{l:T profiles.delete}" Click="Delete_Click" Margin="0,0,6,6"/>
+                        <Button Content="{l:T profiles.import}" Click="Import_Click" Margin="0,0,6,6"/>
+                        <Button Content="{l:T profiles.export}" Click="Export_Click" Margin="0,0,6,6"/>
+                    </WrapPanel>
+                    <ListBox x:Name="List" SelectionChanged="List_Changed"/>
+                </DockPanel>
+            </Border>
+
+            <!-- editor -->
+            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="Editor" Margin="0,0,8,0">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T profiles.name}" Style="{StaticResource Dim}"/>
+                            <TextBox x:Name="NameBox" Margin="0,4,0,12" LostFocus="Name_Commit" KeyDown="Name_KeyDown"/>
+                            <TextBlock Text="{l:T profiles.icon}" Style="{StaticResource Dim}"/>
+                            <DockPanel Margin="0,3,0,8">
+                                <Viewbox DockPanel.Dock="Right" Width="24" Height="24" Margin="10,0,0,0">
+                                    <Canvas Width="24" Height="24">
+                                        <Path x:Name="IconPreview" Stroke="{DynamicResource Text}" StrokeThickness="1.7" StrokeLineJoin="Round"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                                    </Canvas>
+                                </Viewbox>
+                                <ComboBox x:Name="IconCombo" SelectionChanged="Icon_Changed"/>
+                            </DockPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Style="{StaticResource AccentButton}" Content="{l:T profiles.apply}" Click="Apply_Click"/>
+                                <Button Content="{l:T profiles.capture}" Click="Capture_Click"/>
+                            </StackPanel>
+                            <TextBlock x:Name="ApplyResult" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T profiles.devices}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{l:T profiles.playback}" Style="{StaticResource Dim}"/>
+                            <ComboBox x:Name="PlayCombo" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,3,0,6" SelectionChanged="Field_Changed"/>
+                            <TextBlock Text="{l:T profiles.recording}" Style="{StaticResource Dim}"/>
+                            <ComboBox x:Name="RecCombo" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,3,0,6" SelectionChanged="Field_Changed"/>
+                            <TextBlock Text="{l:T profiles.comm}" Style="{StaticResource Dim}"/>
+                            <ComboBox x:Name="CommCombo" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,4,0,0" SelectionChanged="Field_Changed"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T profiles.levels}" Style="{StaticResource H2}" Margin="0,0,0,8"/>
+                            <TextBlock Text="{l:T home.playback}" Style="{StaticResource Dim}"/>
+                            <DockPanel Margin="0,2,0,8">
+                                <TextBlock x:Name="VolText" DockPanel.Dock="Right" Width="44" TextAlignment="Right"/>
+                                <Slider x:Name="VolSlider" ValueChanged="Slider_Changed" Margin="0,0,10,0"/>
+                            </DockPanel>
+                            <TextBlock Text="{l:T home.mic}" Style="{StaticResource Dim}"/>
+                            <DockPanel Margin="0,2,0,8">
+                                <TextBlock x:Name="MicText" DockPanel.Dock="Right" Width="44" TextAlignment="Right"/>
+                                <Slider x:Name="MicSlider" ValueChanged="Slider_Changed" Margin="0,0,10,0"/>
+                            </DockPanel>
+                            <TextBlock Text="{l:T profiles.fxnote}" Style="{StaticResource Dim}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T profiles.hotkey}" Style="{StaticResource H2}"/>
+                            <TextBlock Text="{l:T profiles.hotkey.hint}" Style="{StaticResource Dim}" Margin="0,2,0,8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <l:HotkeyBox x:Name="HotkeyBox" HotkeyChanged="Hotkey_Changed"/>
+                                <Button Content="{l:T common.clear}" Click="HotkeyClear_Click" Margin="8,0,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="HotkeyWarn" Foreground="{DynamicResource Danger}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{l:T routes.title}" Style="{StaticResource H2}"/>
+                            <TextBlock x:Name="RoutesInfo" Style="{StaticResource Dim}" Margin="0,2,0,8"/>
+                            <ListBox x:Name="RouteList" MaxHeight="150"/>
+                            <StackPanel x:Name="RouteAdd" Margin="0,8,0,0">
+                                <TextBlock Text="{l:T routes.app}" Style="{StaticResource Dim}"/>
+                                <DockPanel Margin="0,4,0,8">
+                                    <Button DockPanel.Dock="Right" Content="{l:T routes.refresh}" Click="RefreshApps_Click" Margin="8,0,0,0"/>
+                                    <ComboBox x:Name="AppCombo"/>
+                                </DockPanel>
+                                <TextBlock Text="{l:T profiles.playback}" Style="{StaticResource Dim}"/>
+                                <ComboBox x:Name="RoutePlay" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,4,0,8"/>
+                                <TextBlock Text="{l:T profiles.recording}" Style="{StaticResource Dim}"/>
+                                <ComboBox x:Name="RouteRec" DisplayMemberPath="Name" SelectedValuePath="Id" Margin="0,3,0,6"/>
+                                <WrapPanel>
+                                    <Button Content="{l:T routes.add}" Click="AddRoute_Click" Margin="0,0,8,6"/>
+                                    <Button Content="{l:T routes.remove}" Click="RemoveRoute_Click" Margin="0,0,8,6"/>
+                                    <Button Content="{l:T routes.applynow}" Click="ApplyRoutes_Click" Margin="0,0,8,6"/>
+                                    <Button Content="{l:T routes.clearall}" Click="ClearRoutes_Click" Margin="0,0,8,6"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

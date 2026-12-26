@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(OS)'=='Windows_NT'">net8.0-windows</TargetFramework>
+    <TargetFramework Condition="'$(OS)'!='Windows_NT'">net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Harmoni.Core</RootNamespace>
+    <UseAppHost Condition="'$(OS)'!='Windows_NT'">false</UseAppHost>
+    <NoWarn>CA1416;CS8618;SYSLIB1096</NoWarn>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+</Project>

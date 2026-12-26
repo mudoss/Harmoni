@@ -1,0 +1,91 @@
+<UserControl x:Class="Harmoni.App.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:Harmoni.App">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,8,0">
+            <TextBlock Text="{l:T home.title}" Style="{StaticResource H1}" Margin="0,0,0,10"/>
+
+            <Border x:Name="ApoBanner" Style="{StaticResource Card}" Visibility="Collapsed" BorderBrush="{DynamicResource Danger}">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{l:T home.apo.open}" Click="OpenAudio_Click" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{l:T home.apo.banner}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </DockPanel>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,4,8">
+                    <StackPanel>
+                        <TextBlock Text="{l:T home.playback}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{l:T home.activedevice}" Style="{StaticResource Dim}" Margin="0,2,0,6"/>
+                        <ComboBox x:Name="PlayCombo" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="PlayCombo_Changed"/>
+                        <TextBlock Text="{l:T home.volume}" Style="{StaticResource Dim}" Margin="0,8,0,2"/>
+                        <DockPanel Height="28">
+                            <TextBlock x:Name="PlayVolText" DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Slider x:Name="PlayVol" ValueChanged="PlayVol_Changed" SmallChange="1" LargeChange="5" Margin="0,0,10,0"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="4,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="{l:T home.mic}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{l:T home.activemic}" Style="{StaticResource Dim}" Margin="0,2,0,6"/>
+                        <ComboBox x:Name="MicCombo" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="MicCombo_Changed"/>
+                        <TextBlock Text="{l:T home.volume}" Style="{StaticResource Dim}" Margin="0,8,0,2"/>
+                        <DockPanel Height="28">
+                            <TextBlock x:Name="MicVolText" DockPanel.Dock="Right" Width="44" TextAlignment="Right" VerticalAlignment="Center"/>
+                            <Slider x:Name="MicVol" ValueChanged="MicVol_Changed" SmallChange="1" LargeChange="5" Margin="0,0,10,0"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="260"/></Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="{l:T home.profile}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{l:T home.profile.hint}" Style="{StaticResource Dim}" Margin="0,2,16,0"/>
+                    </StackPanel>
+                    <ComboBox x:Name="ProfileCombo" Grid.Column="1" DisplayMemberPath="Name" SelectedValuePath="Id" VerticalAlignment="Center" SelectionChanged="ProfileCombo_Changed"/>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="{l:T home.quick}" Style="{StaticResource H2}" Margin="0,6,0,8"/>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                    <DockPanel LastChildFill="False">
+                        <DockPanel DockPanel.Dock="Top">
+                            <ToggleButton x:Name="EqSwitch" DockPanel.Dock="Right" Style="{StaticResource Switch}" Click="EqSwitch_Click"/>
+                            <TextBlock Text="{l:T audio.eq}" Style="{StaticResource H2}"/>
+                        </DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="{l:T home.eq.desc}" Style="{StaticResource Dim}" Margin="0,4,0,6"/>
+                        <Button DockPanel.Dock="Bottom" Height="28" Content="{l:T home.openeq}" Click="OpenAudio_Click" HorizontalAlignment="Left"/>
+                    </DockPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,8">
+                    <DockPanel LastChildFill="False">
+                        <DockPanel DockPanel.Dock="Top">
+                            <ToggleButton x:Name="SurSwitch" DockPanel.Dock="Right" Style="{StaticResource Switch}" Click="SurSwitch_Click"/>
+                            <TextBlock Text="{l:T audio.surround}" Style="{StaticResource H2}"/>
+                        </DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="{l:T audio.surround.desc}" Style="{StaticResource Dim}" Margin="0,4,0,6"/>
+                    </DockPanel>
+                </Border>
+                <Border Grid.Column="4" Style="{StaticResource Card}" Margin="0,0,0,8">
+                    <DockPanel LastChildFill="False">
+                        <DockPanel DockPanel.Dock="Top">
+                            <ToggleButton x:Name="LevSwitch" DockPanel.Dock="Right" Style="{StaticResource Switch}" Click="LevSwitch_Click"/>
+                            <TextBlock Text="{l:T audio.leveler}" Style="{StaticResource H2}"/>
+                        </DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Text="{l:T audio.leveler.desc}" Style="{StaticResource Dim}" Margin="0,4,0,6"/>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>Harmoni</AssemblyName>
+    <RootNamespace>Harmoni.App</RootNamespace>
+    <ApplicationIcon>Assets\Harmoni.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.2</Version>
+    <Product>Harmoni</Product>
+    <Company>Harmoni</Company>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>CA1416;CS8618</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Harmoni.Core\Harmoni.Core.csproj" />
+    <Resource Include="Assets\Harmoni.ico" />
+    <Resource Include="Assets\Logo.png" />
+  </ItemGroup>
+  <!-- The native audio processor is embedded so the portable EXE is a single self-contained file. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\bin\HarmoniApo.dll" LogicalName="HarmoniApo.dll" Condition="Exists('..\..\bin\HarmoniApo.dll')" />
+    <EmbeddedResource Include="..\..\bin\HarmoniApoSetup.exe" LogicalName="HarmoniApoSetup.exe" Condition="Exists('..\..\bin\HarmoniApoSetup.exe')" />
+  </ItemGroup>
+</Project>

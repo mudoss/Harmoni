@@ -1,0 +1,21 @@
+# Build output
+bin/
+obj/
+dist/
+publish/
+*.user
+*.suo
+.vs/
+*.pdb
+*.log
+
+# Native build intermediates
+native/obj/
+native/*.exp
+native/*.lib
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

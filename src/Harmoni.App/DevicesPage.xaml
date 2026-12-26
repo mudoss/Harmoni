@@ -1,0 +1,47 @@
+<UserControl x:Class="Harmoni.App.DevicesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:Harmoni.App">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,8,0">
+            <TextBlock Text="{l:T devices.title}" Style="{StaticResource H1}" Margin="0,0,0,10"/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="{l:T devices.hotkeys}" Style="{StaticResource H2}" Margin="0,0,0,10"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <TextBlock Text="{l:T devices.hk.playback}" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                        <l:HotkeyBox x:Name="HkPlay" Grid.Column="1" Margin="0,0,8,6"/>
+                        <Button Grid.Column="2" Content="{l:T common.clear}" Click="ClearPlay_Click" Margin="0,0,0,6"/>
+                        <TextBlock Grid.Row="1" Text="{l:T devices.hk.recording}" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                        <l:HotkeyBox x:Name="HkRec" Grid.Row="1" Grid.Column="1" Margin="0,0,8,6"/>
+                        <Button Grid.Row="1" Grid.Column="2" Content="{l:T common.clear}" Click="ClearRec_Click" Margin="0,0,0,6"/>
+                    </Grid>
+                    <TextBlock Text="{l:T devices.hk.profilenote}" Style="{StaticResource Dim}" Margin="0,10,0,0"/>
+                    <TextBlock x:Name="HkWarn" Foreground="{DynamicResource Danger}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}" Margin="0,0,4,8">
+                    <StackPanel>
+                        <TextBlock Text="{l:T devices.cycle.playback}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{l:T devices.cycle.hint}" Style="{StaticResource Dim}" Margin="0,2,0,8"/>
+                        <StackPanel x:Name="CyclePlay"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="4,0,0,8">
+                    <StackPanel>
+                        <TextBlock Text="{l:T devices.cycle.recording}" Style="{StaticResource H2}"/>
+                        <TextBlock Text="{l:T devices.cycle.hint}" Style="{StaticResource Dim}" Margin="0,2,0,8"/>
+                        <StackPanel x:Name="CycleRec"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
