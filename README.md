@@ -1,7 +1,5 @@
 # Harmoni
 
-![Preview](docs/screenshots/equalizer.jpg)
-
 Harmoni is an advanced Windows audio controller with device hotkey switching and sound enhancements.
 
 ## What It Is Used For
