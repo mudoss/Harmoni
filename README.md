@@ -1,45 +1,28 @@
 # Harmoni
 
-A Windows 10/11 x64 audio control panel: SoundSwitch-style device / profile / hotkey switching **plus** its own
-system-wide 10-band equalizer, Surround Virtualizer and Volume Leveler — implemented as a native Windows APO
-(Audio Processing Object) inside the Windows audio engine, with no virtual audio devices.
+Harmoni is an advanced Windows audio controller with device hotkey switching and sound enhancements.
 
-| Home | Equalizer & effects |
-| --- | --- |
-| ![Home](docs/screenshots/home.jpg) | ![Equalizer and effects](docs/screenshots/equalizer.jpg) |
+## What It Is Used For
+Harmoni allows users to instantly switch audio playback/recording devices and profiles via hotkeys (SoundSwitch-style), while providing system-wide audio enhancements including a 10-band equalizer, Surround Virtualizer, and Volume Leveler as a native APO.
 
-## Features
+---
 
-- Global hotkeys to cycle playback (`Ctrl+Alt+F11`) and recording (`Ctrl+Alt+F7`) devices
-- Profiles store devices, volumes, EQ curve, effects and a hotkey; switched by hotkey, tray or window — never automatically
-- Per-application audio routing, notification banner, tray menu, start with Windows, sleep/wake recovery
-- 10-band equalizer (32 Hz – 16 kHz, ±12 dB), Surround Virtualizer, Volume Leveler, look-ahead limiter.
-  Both effects are off by default
-- "Test now", "Repair / re-attach", "Deep check (administrator)" and "Alternative method (GFX)" to verify and fix audio processing
-- Light/dark theme and accent colour follow Windows; selectable Windows 10 / Windows 11 style
-- English and Turkish interface; Diagnostics page and 7-day rolling logs
+## Program Features
 
-## Download
+- **🎧 Hotkey Device Switching**: Switch audio outputs instantly with global shortcuts.
+- **🎛️ 10-Band Equalizer**: Fine-tune your audio frequency response.
+- **🔊 Surround & Volume Leveler**: Immersive audio processing via native APO.
+- **🌙 Modern WPF UI**: Comprehensive control panel.
 
-From the [Releases](https://github.com/mudoss/Harmoni/releases) page:
+---
 
-- **`Harmoni-Setup.exe`** — installer (administrator). The optional task *Enable system-wide EQ and effects* installs the audio processor and restarts the Windows Audio service; uninstalling removes it and restores the previous audio settings.
-- **`Harmoni.zip`** — full source: C# app + core + self-tests, the C++ audio processor, Inno Setup script and `build.bat`.
+## How to Use
 
-## Notes
+1. Launch Harmoni and configure your audio devices.
+2. Set up global hotkeys for quick device switching.
+3. Adjust equalizer presets and sound effects as desired.
 
-- An APO that is not signed by Microsoft only loads when Windows' *protected audio* setting is off — the installer handles that and restores it on removal.
-- Some audio drivers re-register their own effects after a re-plug or driver update; use **Repair / re-attach** on the *Equalizer & effects* page.
-- After installing the audio processor, restart Windows once if you do not hear the effects right away.
-
-## Build
-
-```bat
-build.bat
-```
-
-needs internet the first time (.NET 8 SDK, Visual Studio Build Tools, Inno Setup — installed via `winget` if missing); produces `dist\Harmoni-Portable.exe` and `dist\Harmoni-Setup.exe`.
+---
 
 ## License
-
-[MIT](LICENSE)
+MIT License
